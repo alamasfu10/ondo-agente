@@ -1,0 +1,31 @@
+# Stack de referencia del agente de Ondo: solo dependencias directas, con versiones exactas probadas.
+# Instalación, con el entorno virtual activado: python -m pip install -r requirements.txt
+
+# Flujo del turno, estado por conversación y llamadas al modelo
+langgraph==1.2.20
+langchain-core==1.7.7
+langchain-openai==1.7.4
+openai==3.49.0
+
+# Validación de lo que devuelve el modelo y de los datos
+pydantic==2.14.3
+
+# Herramientas: servidor MCP propio y cliente desde el agente
+mcp==1.30.0
+langchain-mcp-adapters==0.3.2
+
+# Base de conocimiento (similitud de embeddings)
+numpy==2.4.6 ; python_version < "3.12"
+numpy==2.5.4 ; python_version >= "3.12"
+
+# Configuración desde .env
+python-dotenv==1.2.4
+
+# Canales
+python-telegram-bot==22.8
+pipecat-ai[openai,silero,webrtc,runner]==1.15.0
+pipecat-ai-small-webrtc-prebuilt==2.5.0
+
+# Tests
+pytest==9.2.0
+pytest-asyncio==1.4.1.post1
