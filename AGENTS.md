@@ -14,7 +14,7 @@ El proyecto usa un entorno virtual clásico en `.venv/`. Ejecuta Python siempre 
 - Hablar con el agente en la terminal: `python -m canales.consola --traza` (recorrido por el grafo y estado en cada turno; `--estado` solo el estado)
 - Bot de Telegram: `python -m canales.telegram_bot`
 - Voz en el navegador: `python -m canales.voz` (http://localhost:7860/client; `--traza` imprime los frames de cada turno, `--tiempos` el tiempo de cada tramo, `--como-chat` usa el agente del chat tal cual, `--voz elevenlabs` la voz de ElevenLabs)
-- Práctica del día 3: `python -m practica.cascada_minima --traza` (la solución, en `practica.solucion.cascada_minima`)
+- Práctica del día 3: `python -m practica.cascada_minima --traza`, cuando exista (la crea el alumno a partir de `practica/specs/cascada_minima.md`)
 - Evaluación con conversaciones simuladas (usa la clave de OpenAI y cuesta céntimos): `python -m evaluacion.suite`, o `--solo <id>` para un escenario
 
 No instales paquetes nuevos ni cambies `requirements.txt` sin que te lo pidan.
@@ -31,7 +31,7 @@ No instales paquetes nuevos ni cambies `requirements.txt` sin que te lo pidan.
 - `agente/grafo.py`: el enrutado entre nodos. Cámbialo solo si el cambio no cabe en un flujo.
 - `agente/llm.py`: los prompts de interpretar y redactar. `PERSONA_ONDO` es el prompt del chat y `PERSONA_ONDO_VOZ` el de voz; el canal lo elige.
 - `canales/voz.py`: el pipeline de voz (STT, turno, grafo, TTS). El grafo no cambia por la voz. `canales/observar.py`: los observadores de `--traza` y `--tiempos`.
-- `practica/cascada_minima.py`: la práctica del día 3, una cascada de Pipecat sin el grafo. Usa la API de Pipecat 1.15 (`PipelineWorker`, `WorkerRunner`, `LLMContextAggregatorPair`, servicios con `settings=...Settings(...)`); si dudas de un nombre, búscalo en `.venv/lib/python*/site-packages/pipecat/` en lugar de inventarlo. No mires `practica/solucion/` salvo que te lo pidan.
+- `practica/specs/cascada_minima.md` y `practica/cascada_minima.py`: la práctica del día 3. Primero se escribe la spec y después, a partir de ella, una cascada de Pipecat sin el grafo. Usa la API de Pipecat 1.15 (`PipelineWorker`, `WorkerRunner`, `LLMContextAggregatorPair`, servicios con `settings=...Settings(...)`); si dudas de un nombre, búscalo en `.venv/lib/python*/site-packages/pipecat/` en lugar de inventarlo. No mires `practica/solucion/` salvo que te lo pidan.
 - `ondo_mcp/` y `data/`: el servidor MCP y los datos de Ondo. Se dan hechos: no los modifiques.
 - `evaluacion/`: la suite de evaluación. Los escenarios (`escenarios.json`) se pueden ampliar; no cambies lo que espera un escenario para que pase.
 

@@ -68,8 +68,20 @@ def test_el_fin_de_turno_puede_ser_por_significado_o_por_silencio():
     assert isinstance(estrategias_de_fin_de_turno("significado")[0], TurnAnalyzerUserTurnStopStrategy)
 
 
-def test_la_practica_y_su_solucion_se_importan():
-    from practica import cascada_minima
+def test_la_solucion_de_la_practica_se_importa():
     from practica.solucion import cascada_minima as solucion
 
-    assert callable(cascada_minima.bot) and callable(solucion.bot)
+    assert callable(solucion.bot)
+
+
+def test_la_practica_se_importa_si_ya_existe():
+    # La crea el alumno a partir de practica/specs/cascada_minima.md; hasta entonces no hay nada que probar.
+    import importlib.util
+
+    import pytest
+
+    if importlib.util.find_spec("practica.cascada_minima") is None:
+        pytest.skip("practica/cascada_minima.py todavía no existe")
+    from practica import cascada_minima
+
+    assert callable(cascada_minima.bot)

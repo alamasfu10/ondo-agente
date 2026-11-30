@@ -87,9 +87,10 @@ python -m canales.voz --como-chat     # el agente del chat tal cual (redacta par
 python -m canales.voz --voz elevenlabs  # la voz de ElevenLabs (ELEVENLABS_API_KEY y ELEVENLABS_VOICE_ID en el .env)
 ```
 
-`practica/cascada_minima.py` es la práctica: una cascada de siete piezas (transporte, STT, turno del cliente,
-LLM, TTS, salida y turno del agente) que construyes tú, sin el grafo. La solución está en
-`practica/solucion/cascada_minima.py` (`python -m practica.solucion.cascada_minima`). `canales/observar.py`
+La práctica se hace con specs primero: escribes con el asistente la spec `practica/specs/cascada_minima.md`
+y, a partir de ella, el asistente crea `practica/cascada_minima.py`, una cascada de siete piezas (transporte,
+STT, turno del cliente, LLM, TTS, salida y turno del agente) sin el grafo. La spec y la cascada de referencia
+están en `practica/solucion/` (`cascada_minima.md` y `python -m practica.solucion.cascada_minima`). `canales/observar.py`
 tiene los dos observadores que usan `--traza` y `--tiempos`.
 
 Es una cascada de Pipecat: el audio del navegador llega por WebRTC, `gpt-transcribe` lo pasa a texto, el
